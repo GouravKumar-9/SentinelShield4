@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block page_title %}Raw Events Log{% endblock %}
+
+{% block content %}
+<section class="view active" id="view-events">
+  <div class="card table-card">
+    <div class="card-header" style="display:flex; justify-content:space-between; align-items:center;">
+      <h2 class="card-title">Raw Events Log</h2>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <input type="file" id="log-file-upload" accept=".pdf,.pcap,.pcapng,.csv" style="display:none;" />
+        <button class="btn-primary btn-sm" id="btn-upload-logs" onclick="document.getElementById('log-file-upload').click()">
+          Upload PCAP/PDF/CSV
+        </button>
+        <button class="btn-ghost" id="refresh-events" title="Refresh">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+        </button>
+      </div>
+    </div>
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th width="80">ID</th>
+            <th width="150">Type</th>
+            <th width="150">Source</th>
+            <th width="120">IP</th>
+            <th>Details</th>
+            <th width="150">Time</th>
+          </tr>
+        </thead>
+        <tbody id="events-tbody">
+          <tr class="table-empty"><td colspan="6">Loading events...</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-footer">
+      <div id="events-page-info" style="font-size:12px;color:var(--text-muted);"></div>
+      <div class="pagination">
+        <button class="btn-ghost btn-sm" id="prev-page-events" disabled>Prev</button>
+        <button class="btn-ghost btn-sm" id="next-page-events" disabled>Next</button>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

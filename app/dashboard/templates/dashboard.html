@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="view active" id="view-dashboard">
+
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px;">
+    <h2 style="margin:0; font-size:1.5rem; font-weight:600; color:var(--text-primary);">Dashboard</h2>
+    <button class="btn-primary" id="btn-generate-report" onclick="window.location.href='/api/v1/reports/generate'">
+      <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin-right: 8px; vertical-align: middle;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+      Generate Report
+    </button>
+  </div>
+
+  <!-- KPI Row -->
+  <div class="kpi-grid" role="list" aria-label="Key Performance Indicators">
+
+    <article class="kpi-card critical" role="listitem" aria-label="Critical alerts">
+      <div class="kpi-header">
+        <span class="kpi-label">Critical Alerts</span>
+        <div class="kpi-icon critical-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M10 2L2 17h16L10 2z" fill="currentColor"/><path d="M10 8v4" stroke="#fff" stroke-width="2"/><circle cx="10" cy="14" r="1" fill="#fff"/></svg>
+        </div>
+      </div>
+      <div class="kpi-value" id="kpi-critical" aria-live="polite">—</div>
+      <div class="kpi-delta" id="kpi-critical-delta"></div>
+      <div class="kpi-sparkline" id="spark-critical" aria-hidden="true"></div>
+    </article>
+
+    <article class="kpi-card high" role="listitem" aria-label="High severity alerts">
+      <div class="kpi-header">
+        <span class="kpi-label">High Severity</span>
+        <div class="kpi-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M10 3a7 7 0 100 14A7 7 0 0010 3z" fill="currentColor" opacity="0.3"/><path d="M10 7v4M10 12.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+      <div class="kpi-value" id="kpi-high" aria-live="polite">—</div>
+      <div class="kpi-sparkline" id="spark-high" aria-hidden="true"></div>
+    </article>
+
+    <article class="kpi-card medium" role="listitem" aria-label="Medium severity alerts">
+      <div class="kpi-header">
+        <span class="kpi-label">Medium Severity</span>
+        <div class="kpi-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="9" width="14" height="2" rx="1" fill="currentColor"/></svg>
+        </div>
+      </div>
+      <div class="kpi-value" id="kpi-medium" aria-live="polite">—</div>
+      <div class="kpi-sparkline" id="spark-medium" aria-hidden="true"></div>
+    </article>
+
+    <article class="kpi-card total" role="listitem" aria-label="Total open alerts">
+      <div class="kpi-header">
+        <span class="kpi-label">Total Open</span>
+        <div class="kpi-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M10 6v4l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+      <div class="kpi-value" id="kpi-total" aria-live="polite">—</div>
+      <div class="kpi-sparkline" id="spark-total" aria-hidden="true"></div>
+    </article>
+
+  </div>
+
+  <!-- Geo-IP Threat Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <div class="card" style="margin-bottom: 20px;">
+    <div class="card-header">
+      <h2 class="card-title">Live Geo-IP Threat Map</h2>
+    </div>
+    <div id="threat-map-container" style="width: 100%; height: 350px; background-color: #1a1a1a; border-radius: 0 0 var(--radius) var(--radius); z-index: 1;">
+      <!-- Leaflet map will render here -->
+    </div>
+  </div>
+
+  <!-- System Health + Live Feed -->
+  <div class="dashboard-grid">
+
+    <!-- System Health -->
+    <section class="card system-health-card" aria-labelledby="health-title">
+      <div class="card-header">
+        <h2 class="card-title" id="health-title">System Health</h2>
+        <span class="card-badge" id="db-status">DB: —</span>
+      </div>
+      <div class="metric-list" role="list">
+        <div class="metric-item" role="listitem">
+          <span class="metric-label">CPU</span>
+          <div class="metric-bar-wrap" role="progressbar" aria-label="CPU usage" aria-valuemin="0" aria-valuemax="100">
+            <div class="metric-bar" id="bar-cpu"></div>
+          </div>
+          <span class="metric-value" id="val-cpu">—</span>
+        </div>
+        <div class="metric-item" role="listitem">
+          <span class="metric-label">Memory</span>
+          <div class="metric-bar-wrap" role="progressbar" aria-label="Memory usage" aria-valuemin="0" aria-valuemax="100">
+            <div class="metric-bar" id="bar-mem"></div>
+          </div>
+          <span class="metric-value" id="val-mem">—</span>
+        </div>
+        <div class="metric-item" role="listitem">
+          <span class="metric-label">Disk</span>
+          <div class="metric-bar-wrap" role="progressbar" aria-label="Disk usage" aria-valuemin="0" aria-valuemax="100">
+            <div class="metric-bar" id="bar-disk"></div>
+          </div>
+          <span class="metric-value" id="val-disk">—</span>
+        </div>
+        <div class="metric-item" role="listitem">
+          <span class="metric-label">Processes</span>
+          <div class="metric-bar-wrap"><div class="metric-bar" id="bar-proc" style="width:20%"></div></div>
+          <span class="metric-value" id="val-proc">—</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Event Feed -->
+    <section class="card live-feed-card" aria-labelledby="feed-title">
+      <div class="card-header">
+        <h2 class="card-title" id="feed-title">
+          <span class="live-indicator" aria-hidden="true"></span>
+          Live Threat Feed
+        </h2>
+        <button class="btn-ghost btn-sm" id="clear-feed" aria-label="Clear live feed">Clear</button>
+      </div>
+      <div class="feed-container" id="live-feed" role="log" aria-live="polite" aria-label="Live security events">
+        <div class="feed-empty">Awaiting events...</div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Data Visualization Charts -->
+  <div class="dashboard-grid" style="margin-top:20px;">
+    <!-- Alerts Chart -->
+    <section class="card" aria-labelledby="alerts-chart-title">
+      <div class="card-header">
+        <h2 class="card-title" id="alerts-chart-title">Alerts by Severity</h2>
+      </div>
+      <div style="padding: 16px; height: 300px; display: flex; justify-content: center;">
+        <canvas id="alertsChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Events Chart -->
+    <section class="card" aria-labelledby="events-chart-title">
+      <div class="card-header">
+        <h2 class="card-title" id="events-chart-title">Events by Category</h2>
+      </div>
+      <div style="padding: 16px; height: 300px; display: flex; justify-content: center;">
+        <canvas id="eventsChart"></canvas>
+      </div>
+    </section>
+  </div>
+</section>
+{% endblock %}

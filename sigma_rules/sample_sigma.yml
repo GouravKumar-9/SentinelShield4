@@ -1,0 +1,15 @@
+title: Suspicious Windows Login (Mock)
+id: 5f113a8f-8b61-41ca-b90f-d374fa7e4a39
+status: test
+description: Detects suspicious login patterns that might indicate lateral movement or Mimikatz usage.
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4624
+        LogonType: 3
+    condition: selection
+falsepositives:
+    - Administrator routine maintenance
+level: high

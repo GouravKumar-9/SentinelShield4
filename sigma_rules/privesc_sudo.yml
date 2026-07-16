@@ -1,0 +1,23 @@
+title: Privilege Escalation via sudo
+id: SS-SIG-003
+status: stable
+description: Detects attempts to escalate privileges using sudo with shell flags.
+author: Gourav Kumar
+date: 2026-07-15
+tags:
+  - attack.privilege_escalation
+  - attack.t1548.003
+logsource:
+  product: linux
+  service: sudo
+detection:
+  selection:
+    command|contains:
+      - "sudo -s"
+      - "sudo bash"
+      - "sudo sh"
+      - "sudo -i"
+  condition: selection
+falsepositives:
+  - System administrators performing legitimate maintenance
+level: high

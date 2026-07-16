@@ -1,0 +1,13 @@
+version: "3.9"
+
+services:
+  sentinelshield:
+    build: .
+    container_name: SentinelShield3
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    volumes:
+      - .:/app
+    environment:
+      - ENVIRONMENT=development

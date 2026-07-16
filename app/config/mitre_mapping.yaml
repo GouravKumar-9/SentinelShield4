@@ -1,0 +1,80 @@
+# MITRE ATT&CK Technique Mapping
+# Keyed by Technique ID — used by the MITREMapper to enrich alerts.
+
+techniques:
+  T1046:
+    name: "Network Service Discovery"
+    tactic: "discovery"
+    description: "Adversaries scan the network to identify listening services."
+  T1110:
+    name: "Brute Force"
+    tactic: "credential-access"
+    description: "Adversaries use brute-force techniques to gain access to accounts."
+  T1110.001:
+    name: "Brute Force: Password Guessing"
+    tactic: "credential-access"
+    description: "Adversaries guess passwords to access accounts."
+  T1110.003:
+    name: "Brute Force: Password Spraying"
+    tactic: "credential-access"
+    description: "Adversaries use a single password against multiple accounts."
+  T1190:
+    name: "Exploit Public-Facing Application"
+    tactic: "initial-access"
+    description: "Adversaries exploit vulnerabilities in internet-facing systems."
+  T1059:
+    name: "Command and Scripting Interpreter"
+    tactic: "execution"
+    description: "Adversaries abuse command and script interpreters."
+  T1059.007:
+    name: "Command and Scripting Interpreter: JavaScript"
+    tactic: "execution"
+    description: "Adversaries use JavaScript for malicious execution."
+  T1565:
+    name: "Data Manipulation"
+    tactic: "impact"
+    description: "Adversaries insert, delete, or manipulate data to influence outcomes."
+  T1204:
+    name: "User Execution"
+    tactic: "execution"
+    description: "Adversaries rely on user interaction to execute malicious code."
+  T1071:
+    name: "Application Layer Protocol"
+    tactic: "command-and-control"
+    description: "Adversaries communicate using application-layer protocols."
+  T1071.004:
+    name: "Application Layer Protocol: DNS"
+    tactic: "command-and-control"
+    description: "Adversaries use DNS for C2 communications."
+  T1571:
+    name: "Non-Standard Port"
+    tactic: "command-and-control"
+    description: "Adversaries communicate using non-standard ports."
+  T1505.003:
+    name: "Server Software Component: Web Shell"
+    tactic: "persistence"
+    description: "Adversaries install web shells on compromised web servers."
+  T1083:
+    name: "File and Directory Discovery"
+    tactic: "discovery"
+    description: "Adversaries enumerate files and directories on the system."
+  T1036:
+    name: "Masquerading"
+    tactic: "defense-evasion"
+    description: "Adversaries manipulate features to make activity appear legitimate."
+  T1552:
+    name: "Unsecured Credentials"
+    tactic: "credential-access"
+    description: "Adversaries search for unsecured credentials."
+  T1595:
+    name: "Active Scanning"
+    tactic: "reconnaissance"
+    description: "Adversaries actively probe victim infrastructure."
+  T1548:
+    name: "Abuse Elevation Control Mechanism"
+    tactic: "privilege-escalation"
+    description: "Adversaries bypass privilege-escalation controls."
+  T1548.003:
+    name: "Abuse Elevation Control Mechanism: sudo"
+    tactic: "privilege-escalation"
+    description: "Adversaries perform sudo caching or exploit sudo config."

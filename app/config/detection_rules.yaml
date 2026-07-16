@@ -1,0 +1,25 @@
+network:
+
+  port_scan:
+    enabled: true
+    threshold: 20
+
+  brute_force:
+    enabled: true
+    threshold: 10
+
+web:
+
+  sql_injection: true
+  xss: true
+  command_injection: true
+  path_traversal: true
+
+system:
+
+  suspicious_process: true
+  file_integrity: true
+
+malware:
+
+  yara: true

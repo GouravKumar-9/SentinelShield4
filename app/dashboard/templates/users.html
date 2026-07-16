@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block page_title %}User Management{% endblock %}
+
+{% block content %}
+<section class="view active" id="view-users">
+
+  <!-- Add User Modal -->
+  <div id="add-user-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:1000; display:none; align-items:center; justify-content:center;">
+    <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:30px; width:420px; max-width:95vw; box-shadow:0 20px 60px rgba(0,0,0,0.5);">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+        <h3 style="margin:0; font-size:1.1rem; font-weight:600;">Add New User</h3>
+        <button onclick="closeAddUserModal()" style="background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:1.4rem; line-height:1;">&times;</button>
+      </div>
+      <form id="add-user-form" onsubmit="submitAddUser(event)">
+        <div style="margin-bottom:14px;">
+          <label style="display:block; font-size:0.85rem; color:var(--text-muted); margin-bottom:6px;">Username *</label>
+          <input id="new-username" type="text" required minlength="3" maxlength="100" pattern="[a-zA-Z0-9_-]+"
+            placeholder="e.g. john_doe"
+            style="width:100%; padding:9px 12px; background:var(--bg-surface); border:1px solid var(--border); border-radius:6px; color:var(--text-main); font-size:0.95rem; box-sizing:border-box;" />
+        </div>
+        <div style="margin-bottom:14px;">
+          <label style="display:block; font-size:0.85rem; color:var(--text-muted); margin-bottom:6px;">Email</label>
+          <input id="new-email" type="email" placeholder="e.g. john@company.com"
+            style="width:100%; padding:9px 12px; background:var(--bg-surface); border:1px solid var(--border); border-radius:6px; color:var(--text-main); font-size:0.95rem; box-sizing:border-box;" />
+        </div>
+        <div style="margin-bottom:14px;">
+          <label style="display:block; font-size:0.85rem; color:var(--text-muted); margin-bottom:6px;">Password *</label>
+          <input id="new-password" type="password" required minlength="8" maxlength="128" placeholder="Min 8 characters"
+            style="width:100%; padding:9px 12px; background:var(--bg-surface); border:1px solid var(--border); border-radius:6px; color:var(--text-main); font-size:0.95rem; box-sizing:border-box;" />
+        </div>
+        <div style="margin-bottom:20px;">
+          <label style="display:block; font-size:0.85rem; color:var(--text-muted); margin-bottom:6px;">Role *</label>
+          <select id="new-role"
+            style="width:100%; padding:9px 12px; background:var(--bg-surface); border:1px solid var(--border); border-radius:6px; color:var(--text-main); font-size:0.95rem; box-sizing:border-box;">
+            <option value="analyst">analyst</option>
+            <option value="viewer">viewer</option>
+            <option value="admin">admin</option>
+          </select>
+        </div>
+        <div id="add-user-error" style="display:none; color:var(--critical); font-size:0.85rem; margin-bottom:14px; padding:8px 12px; background:rgba(255,51,102,0.1); border-radius:6px;"></div>
+        <div style="display:flex; gap:10px; justify-content:flex-end;">
+          <button type="button" onclick="closeAddUserModal()" class="btn">Cancel</button>
+          <button type="submit" id="add-user-submit" class="btn-primary">Create User</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card table-card">
+    <div class="card-header">
+      <h2 class="card-title">User Management</h2>
+      <button class="btn-primary" onclick="openAddUserModal()" id="btn-add-user">+ Add User</button>
+    </div>
+    <div class="table-wrapper">
+      <table class="data-table" id="users-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Created At</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="users-tbody">
+          <tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:20px;">Loading users...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<script>
+const currentUserRole = '{{ request.state.user_role if request.state and hasattr(request.state, "user_role") else "" }}';
+
+async function loadUsers() {
+  const tbody = document.getElementById('users-tbody');
+  try {
+    const data = await api('/users');
+    if (!data || !data.items) throw new Error('Invalid response');
+    tbody.innerHTML = '';
+    if (data.items.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:20px;">No users found</td></tr>';
+      return;
+    }
+    data.items.forEach(u => {
+      const roleBadge = u.role === 'admin' ? 'badge-critical' : u.role === 'analyst' ? 'badge-high' : 'badge-medium';
+      const statusBadge = u.is_active ? '<span class="badge" style="background:rgba(0,221,127,0.2);color:#00dd7f;">Active</span>'
+                                      : '<span class="badge badge-medium">Inactive</span>';
+      const createdAt = u.created_at ? fmtDate(u.created_at) : '—';
+      tbody.innerHTML += `
+        <tr id="user-row-${u.id}">
+          <td style="color:var(--text-muted);">${u.id}</td>
+          <td style="font-weight:600;">${escHtml(u.username)}</td>
+          <td style="color:var(--text-muted);">${escHtml(u.email || '—')}</td>
+          <td><span class="badge ${roleBadge}">${escHtml(u.role)}</span></td>
+          <td>${statusBadge}</td>
+          <td style="color:var(--text-muted); font-size:0.9em;">${createdAt}</td>
+          <td>
+            <button class="btn" style="padding:4px 8px; font-size:0.8rem; color:var(--critical);" 
+              onclick="deleteUser(${u.id}, '${escHtml(u.username)}')">Delete</button>
+          </td>
+        </tr>`;
+    });
+  } catch (err) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--critical); padding:20px;">Error: ${escHtml(err.message)}</td></tr>`;
+  }
+}
+
+function openAddUserModal() {
+  document.getElementById('add-user-modal').style.display = 'flex';
+  document.getElementById('new-username').focus();
+  document.getElementById('add-user-error').style.display = 'none';
+  document.getElementById('add-user-form').reset();
+}
+
+function closeAddUserModal() {
+  document.getElementById('add-user-modal').style.display = 'none';
+}
+
+async function submitAddUser(e) {
+  e.preventDefault();
+  const submitBtn = document.getElementById('add-user-submit');
+  const errorBox = document.getElementById('add-user-error');
+  errorBox.style.display = 'none';
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Creating...';
+
+  const payload = {
+    username: document.getElementById('new-username').value.trim(),
+    email: document.getElementById('new-email').value.trim() || null,
+    password: document.getElementById('new-password').value,
+    role: document.getElementById('new-role').value,
+  };
+
+  try {
+    await api('/users', { method: 'POST', body: JSON.stringify(payload) });
+    closeAddUserModal();
+    await loadUsers();
+    showToast('User Created', `User "${payload.username}" created successfully.`, 'low');
+  } catch (err) {
+    errorBox.textContent = err.message || 'Failed to create user.';
+    errorBox.style.display = 'block';
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Create User';
+  }
+}
+
+async function deleteUser(userId, username) {
+  if (!confirm(`Delete user "${username}"? This cannot be undone.`)) return;
+  try {
+    await api(`/users/${userId}`, { method: 'DELETE' });
+    document.getElementById(`user-row-${userId}`)?.remove();
+    showToast('User Deleted', `User "${username}" has been removed.`, 'medium');
+  } catch (err) {
+    showToast('Error', err.message || 'Failed to delete user.', 'high');
+  }
+}
+
+// Close modal when clicking backdrop
+document.getElementById('add-user-modal').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) closeAddUserModal();
+});
+
+// Load users when the page is ready
+setTimeout(loadUsers, 400);
+</script>
+{% endblock %}

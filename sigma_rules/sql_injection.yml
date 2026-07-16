@@ -1,0 +1,25 @@
+title: SQL Injection in Web Logs
+id: SS-SIG-002
+status: stable
+description: Detects SQL injection patterns in web server access logs.
+author: Gourav Kumar
+date: 2026-07-15
+tags:
+  - attack.initial_access
+  - attack.t1190
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-uri-query|contains:
+      - "UNION SELECT"
+      - "OR 1=1"
+      - "' OR '"
+      - "DROP TABLE"
+      - "SLEEP("
+      - "BENCHMARK("
+      - "xp_cmdshell"
+  condition: selection
+falsepositives:
+  - Security scanners / penetration tests
+level: critical

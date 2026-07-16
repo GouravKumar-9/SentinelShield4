@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block page_title %}MITRE ATT&CK Matrix{% endblock %}
+
+{% block content %}
+<section class="view active" id="view-mitre">
+  <div class="card" style="margin-bottom: 20px;">
+    <div class="card-header">
+      <h2 class="card-title">MITRE ATT&CK Detections</h2>
+    </div>
+    <div class="card-body" style="padding: 20px;">
+      <p style="color: var(--text-muted); margin-bottom: 20px;">
+        This matrix maps the detection capabilities of SentinelShield3 to the MITRE ATT&CK Enterprise framework.
+        Highlighted techniques indicate active detections in the current environment.
+      </p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px;">
+        
+        <!-- Initial Access -->
+        <div style="background: var(--bg-surface); padding: 10px; border-radius: var(--radius); border: 1px solid var(--border-color);">
+          <h3 style="margin-top: 0; font-size: 1rem; color: var(--primary);">Initial Access</h3>
+          <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.9rem;">
+            <li style="padding: 4px; background: rgba(255, 170, 0, 0.2); border-left: 3px solid var(--warning); margin-bottom: 5px;">T1190 - Exploit Public-Facing Application</li>
+            <li style="padding: 4px; background: rgba(0, 221, 255, 0.1); border-left: 3px solid var(--primary); margin-bottom: 5px;">T1078 - Valid Accounts</li>
+            <li style="padding: 4px; margin-bottom: 5px; color: var(--text-muted);">T1566 - Phishing</li>
+          </ul>
+        </div>
+
+        <!-- Execution -->
+        <div style="background: var(--bg-surface); padding: 10px; border-radius: var(--radius); border: 1px solid var(--border-color);">
+          <h3 style="margin-top: 0; font-size: 1rem; color: var(--primary);">Execution</h3>
+          <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.9rem;">
+            <li style="padding: 4px; background: rgba(255, 51, 102, 0.2); border-left: 3px solid var(--critical); margin-bottom: 5px;">T1059 - Command and Scripting Interpreter</li>
+            <li style="padding: 4px; margin-bottom: 5px; color: var(--text-muted);">T1203 - Exploitation for Client Execution</li>
+          </ul>
+        </div>
+
+        <!-- Credential Access -->
+        <div style="background: var(--bg-surface); padding: 10px; border-radius: var(--radius); border: 1px solid var(--border-color);">
+          <h3 style="margin-top: 0; font-size: 1rem; color: var(--primary);">Credential Access</h3>
+          <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.9rem;">
+            <li style="padding: 4px; background: rgba(255, 51, 102, 0.2); border-left: 3px solid var(--critical); margin-bottom: 5px;">T1110 - Brute Force</li>
+            <li style="padding: 4px; background: rgba(255, 170, 0, 0.2); border-left: 3px solid var(--warning); margin-bottom: 5px;">T1003 - OS Credential Dumping</li>
+          </ul>
+        </div>
+
+        <!-- Discovery -->
+        <div style="background: var(--bg-surface); padding: 10px; border-radius: var(--radius); border: 1px solid var(--border-color);">
+          <h3 style="margin-top: 0; font-size: 1rem; color: var(--primary);">Discovery</h3>
+          <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.9rem;">
+            <li style="padding: 4px; background: rgba(0, 221, 255, 0.1); border-left: 3px solid var(--primary); margin-bottom: 5px;">T1046 - Network Service Discovery</li>
+            <li style="padding: 4px; margin-bottom: 5px; color: var(--text-muted);">T1082 - System Information Discovery</li>
+          </ul>
+        </div>
+        
+        <!-- Impact -->
+        <div style="background: var(--bg-surface); padding: 10px; border-radius: var(--radius); border: 1px solid var(--border-color);">
+          <h3 style="margin-top: 0; font-size: 1rem; color: var(--primary);">Impact</h3>
+          <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.9rem;">
+            <li style="padding: 4px; margin-bottom: 5px; color: var(--text-muted);">T1486 - Data Encrypted for Impact</li>
+            <li style="padding: 4px; background: rgba(255, 170, 0, 0.2); border-left: 3px solid var(--warning); margin-bottom: 5px;">T1499 - Endpoint Denial of Service</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

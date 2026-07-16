@@ -1,0 +1,32 @@
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+env.bak/
+venv.bak/
+
+.git/
+.gitignore
+.github/
+
+# Database files
+storage/database/*.db
+storage/database/*.sqlite
+
+# Logs
+*.log
+logs/
+.system_generated/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db

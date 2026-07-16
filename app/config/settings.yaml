@@ -1,0 +1,28 @@
+application:
+  name: SentinelShield3
+  version: 1.0.0
+  debug: true
+
+server:
+  host: 0.0.0.0
+  port: 8000
+
+database:
+  url: sqlite:///storage/database/sentinel.db
+
+logging:
+  level: INFO
+
+monitoring:
+  packet_capture: true
+  process_monitor: true
+  network_monitor: true
+  file_monitor: true
+  system_monitor: true
+
+response:
+  auto_block_ip: false
+  auto_quarantine: false
+
+dashboard:
+  refresh_interval: 5

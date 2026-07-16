@@ -1,0 +1,23 @@
+title: SSH Brute Force Attack
+id: SS-SIG-001
+status: stable
+description: Detects multiple SSH authentication failures from a single source indicating a brute-force attack.
+author: Gourav Kumar
+date: 2026-07-15
+tags:
+  - attack.credential_access
+  - attack.t1110
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection:
+    message|contains:
+      - "Failed password"
+      - "Invalid user"
+      - "authentication failure"
+  timeframe: 60s
+  condition: selection | count() by src_ip > 10
+falsepositives:
+  - Legitimate users forgetting their password
+level: high

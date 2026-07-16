@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block page_title %}Incident Management{% endblock %}
+
+{% block content %}
+<!-- Include D3.js -->
+<script src="https://d3js.org/d3.v7.min.js"></script>
+
+<section class="view active" id="view-incidents">
+  <!-- Interactive Threat Graph -->
+  <div class="card" style="margin-bottom: 20px;">
+    <div class="card-header">
+      <h2 class="card-title">Interactive Threat Graph</h2>
+      <button class="btn-ghost" id="refresh-graph" title="Refresh Graph" onclick="renderThreatGraph()">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+      </button>
+    </div>
+    <div id="threat-graph" style="width: 100%; height: 400px; background-color: var(--bg-surface); border-radius: var(--radius); overflow: hidden;">
+      <!-- D3 Graph will render here -->
+    </div>
+  </div>
+
+  <div class="card table-card">
+    <div class="card-header"><h2 class="card-title">Incident List</h2></div>
+    <div class="table-wrapper">
+      <table class="data-table" id="incidents-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Severity</th>
+            <th>Status</th>
+            <th>Created At</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Populated by JS -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- AI Summary Modal -->
+  <div id="ai-summary-modal" class="card" style="display: none; margin-top: 20px;">
+    <div class="card-header">
+      <h2 class="card-title">🤖 AI Incident Summary</h2>
+      <button class="btn-ghost" onclick="document.getElementById('ai-summary-modal').style.display='none'">Close</button>
+    </div>
+    <div class="card-body" style="padding: 20px;">
+      <div id="ai-summary-content" style="white-space: pre-wrap; font-family: monospace;">Loading...</div>
+    </div>
+  </div>
+</section>
+{% endblock %}

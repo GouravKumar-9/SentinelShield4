@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SentinelShield3 — Advanced Intrusion Detection and Web Protection System Dashboard" />
+  <title>SentinelShield3 | Security Operations Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/sentinel.css" />
+  <script>
+    if (!localStorage.getItem('ss_token')) {
+      window.location.href = '/login';
+    }
+  </script>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════ SIDEBAR ═══════════════════════════════════════════════ -->
+<nav class="sidebar" id="sidebar" role="navigation" aria-label="Main navigation">
+  <div class="sidebar-brand">
+    <div class="brand-icon" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+        <path d="M14 2L4 7v7c0 5.55 4.28 10.74 10 12 5.72-1.26 10-6.45 10-12V7L14 2z" fill="url(#shield-grad)" stroke="#00ff9f" stroke-width="1.5"/>
+        <path d="M10 14l2.5 2.5L18 11" stroke="#00ff9f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="shield-grad" x1="4" y1="2" x2="24" y2="26" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#001a40"/>
+            <stop offset="100%" stop-color="#003380"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <span class="brand-name">SentinelShield</span>
+      <span class="brand-version">v1.0.0</span>
+    </div>
+  </div>
+
+  <ul class="nav-items" role="tablist">
+    <li class="nav-item active" role="presentation">
+      <a href="#dashboard" class="nav-link" aria-selected="true" role="tab" aria-controls="view-dashboard" id="nav-dashboard">
+        <svg class="nav-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="7" height="7" rx="1.5" fill="currentColor" opacity="0.8"/>
+          <rect x="11" y="2" width="7" height="7" rx="1.5" fill="currentColor" opacity="0.8"/>
+          <rect x="2" y="11" width="7" height="7" rx="1.5" fill="currentColor" opacity="0.8"/>
+          <rect x="11" y="11" width="7" height="7" rx="1.5" fill="currentColor" opacity="0.5"/>
+        </svg>
+        Dashboard
+      </a>
+    </li>
+    <li class="nav-item" role="presentation">
+      <a href="#alerts" class="nav-link" aria-selected="false" role="tab" aria-controls="view-alerts" id="nav-alerts">
+        <svg class="nav-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M10 2a6 6 0 00-6 6c0 3.5-1 4.5-1 5h14c0-.5-1-1.5-1-5a6 6 0 00-6-6z" fill="currentColor" opacity="0.8"/>
+          <path d="M8.5 17a1.5 1.5 0 003 0" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        Alerts
+        <span class="nav-badge" id="nav-alert-count" aria-label="alerts count" style="display:none">0</span>
+      </a>
+    </li>
+    <li class="nav-item" role="presentation">
+      <a href="#incidents" class="nav-link" aria-selected="false" role="tab" aria-controls="view-incidents" id="nav-incidents">
+        <svg class="nav-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M10 3L2 17h16L10 3z" fill="currentColor" opacity="0.8"/>
+          <path d="M10 9v4M10 14.5v.5" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        Incidents
+      </a>
+    </li>
+    <li class="nav-item" role="presentation">
+      <a href="#events" class="nav-link" aria-selected="false" role="tab" aria-controls="view-events" id="nav-events">
+        <svg class="nav-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M4 5h12M4 10h8M4 15h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        Events
+      </a>
+    </li>
+    <li class="nav-item" role="presentation">
+      <a href="#intelligence" class="nav-link" aria-selected="false" role="tab" aria-controls="view-intelligence" id="nav-intel">
+        <svg class="nav-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.8"/>
+          <circle cx="10" cy="10" r="3" fill="currentColor" opacity="0.6"/>
+          <path d="M10 3v2M10 15v2M3 10h2M15 10h2" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        Intelligence
+      </a>
+    </li>
+    <li class="nav-item" role="presentation">
+      <a href="#assets" class="nav-link" aria-selected="false" role="tab" aria-controls="view-assets" id="nav-assets">
+        <svg class="nav-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.8"/>
+          <path d="M7 10h6M10 7v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        Assets
+      </a>
+    </li>
+  </ul>
+
+  <div class="sidebar-footer">
+    <div class="connection-status" id="ws-status" role="status" aria-live="polite">
+      <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+      <span id="status-text">Connecting...</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════ MAIN ═══════════════════════════════════════════════ -->
+<main class="main-content" id="main-content">
+
+  <!-- Header -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar">
+        <span></span><span></span><span></span>
+      </button>
+      <h1 class="page-title" id="page-title">Security Operations Center</h1>
+    </div>
+    <div class="topbar-right">
+      <div class="threat-level" id="threat-level-indicator" aria-label="Current threat level">
+        <span class="threat-label">THREAT LEVEL</span>
+        <span class="threat-value" id="threat-value">NOMINAL</span>
+      </div>
+      <div class="topbar-time" id="current-time" aria-label="Current UTC time"></div>
+      <div class="user-menu">
+        <button class="user-btn" id="user-btn" aria-label="User menu" aria-expanded="false">
+          <div class="avatar" aria-hidden="true">A</div>
+          <span class="user-name">Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════ DASHBOARD VIEW ══════════ -->
+  <section class="view active" id="view-dashboard" role="tabpanel" aria-labelledby="nav-dashboard">
+
+    <!-- KPI Row -->
+    <div class="kpi-grid" role="list" aria-label="Key Performance Indicators">
+
+      <article class="kpi-card critical" role="listitem" aria-label="Critical alerts">
+        <div class="kpi-header">
+          <span class="kpi-label">Critical Alerts</span>
+          <div class="kpi-icon critical-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M10 2L2 17h16L10 2z" fill="currentColor"/><path d="M10 8v4" stroke="#fff" stroke-width="2"/><circle cx="10" cy="14" r="1" fill="#fff"/></svg>
+          </div>
+        </div>
+        <div class="kpi-value" id="kpi-critical" aria-live="polite">—</div>
+        <div class="kpi-delta" id="kpi-critical-delta"></div>
+        <div class="kpi-sparkline" id="spark-critical" aria-hidden="true"></div>
+      </article>
+
+      <article class="kpi-card high" role="listitem" aria-label="High severity alerts">
+        <div class="kpi-header">
+          <span class="kpi-label">High Severity</span>
+          <div class="kpi-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M10 3a7 7 0 100 14A7 7 0 0010 3z" fill="currentColor" opacity="0.3"/><path d="M10 7v4M10 12.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+        <div class="kpi-value" id="kpi-high" aria-live="polite">—</div>
+        <div class="kpi-sparkline" id="spark-high" aria-hidden="true"></div>
+      </article>
+
+      <article class="kpi-card medium" role="listitem" aria-label="Medium severity alerts">
+        <div class="kpi-header">
+          <span class="kpi-label">Medium Severity</span>
+          <div class="kpi-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="9" width="14" height="2" rx="1" fill="currentColor"/></svg>
+          </div>
+        </div>
+        <div class="kpi-value" id="kpi-medium" aria-live="polite">—</div>
+        <div class="kpi-sparkline" id="spark-medium" aria-hidden="true"></div>
+      </article>
+
+      <article class="kpi-card total" role="listitem" aria-label="Total open alerts">
+        <div class="kpi-header">
+          <span class="kpi-label">Total Open</span>
+          <div class="kpi-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M10 6v4l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+        <div class="kpi-value" id="kpi-total" aria-live="polite">—</div>
+        <div class="kpi-sparkline" id="spark-total" aria-hidden="true"></div>
+      </article>
+
+    </div>
+
+    <!-- System Health + Live Feed -->
+    <div class="dashboard-grid">
+
+      <!-- System Health -->
+      <section class="card system-health-card" aria-labelledby="health-title">
+        <div class="card-header">
+          <h2 class="card-title" id="health-title">System Health</h2>
+          <span class="card-badge" id="db-status">DB: —</span>
+        </div>
+        <div class="metric-list" role="list">
+          <div class="metric-item" role="listitem">
+            <span class="metric-label">CPU</span>
+            <div class="metric-bar-wrap" role="progressbar" aria-label="CPU usage" aria-valuemin="0" aria-valuemax="100">
+              <div class="metric-bar" id="bar-cpu"></div>
+            </div>
+            <span class="metric-value" id="val-cpu">—</span>
+          </div>
+          <div class="metric-item" role="listitem">
+            <span class="metric-label">Memory</span>
+            <div class="metric-bar-wrap" role="progressbar" aria-label="Memory usage" aria-valuemin="0" aria-valuemax="100">
+              <div class="metric-bar" id="bar-mem"></div>
+            </div>
+            <span class="metric-value" id="val-mem">—</span>
+          </div>
+          <div class="metric-item" role="listitem">
+            <span class="metric-label">Disk</span>
+            <div class="metric-bar-wrap" role="progressbar" aria-label="Disk usage" aria-valuemin="0" aria-valuemax="100">
+              <div class="metric-bar" id="bar-disk"></div>
+            </div>
+            <span class="metric-value" id="val-disk">—</span>
+          </div>
+          <div class="metric-item" role="listitem">
+            <span class="metric-label">Processes</span>
+            <div class="metric-bar-wrap"><div class="metric-bar" id="bar-proc" style="width:20%"></div></div>
+            <span class="metric-value" id="val-proc">—</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Event Feed -->
+      <section class="card live-feed-card" aria-labelledby="feed-title">
+        <div class="card-header">
+          <h2 class="card-title" id="feed-title">
+            <span class="live-indicator" aria-hidden="true"></span>
+            Live Threat Feed
+          </h2>
+          <button class="btn-ghost btn-sm" id="clear-feed" aria-label="Clear live feed">Clear</button>
+        </div>
+        <div class="feed-container" id="live-feed" role="log" aria-live="polite" aria-label="Live security events">
+          <div class="feed-empty">Awaiting events...</div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Recent Alerts Table -->
+    <section class="card table-card" aria-labelledby="alerts-table-title">
+      <div class="card-header">
+        <h2 class="card-title" id="alerts-table-title">Recent Alerts</h2>
+        <div class="card-actions">
+          <select class="filter-select" id="filter-severity" aria-label="Filter by severity">
+            <option value="">All Severities</option>
+            <option value="critical">Critical</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+          <button class="btn-primary btn-sm" id="refresh-alerts" aria-label="Refresh alerts">Refresh</button>
+        </div>
+      </div>
+      <div class="table-wrapper" role="region" aria-label="Alerts table" tabindex="0">
+        <table class="data-table" id="alerts-table">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Rule</th>
+              <th scope="col">Severity</th>
+              <th scope="col">Source IP</th>
+              <th scope="col">Category</th>
+              <th scope="col">MITRE</th>
+              <th scope="col">Status</th>
+              <th scope="col">Time</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="alerts-tbody">
+            <tr class="table-empty"><td colspan="9">Loading alerts...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination" id="pagination" aria-label="Pagination">
+        <button class="btn-ghost btn-sm" id="prev-page" aria-label="Previous page" disabled>← Prev</button>
+        <span class="page-info" id="page-info" aria-live="polite">Page 1</span>
+        <button class="btn-ghost btn-sm" id="next-page" aria-label="Next page">Next →</button>
+      </div>
+    </section>
+
+  </section><!-- /dashboard view -->
+
+  <section class="view" id="view-alerts" role="tabpanel" aria-labelledby="nav-alerts" style="display: none;">
+    <div class="card table-card">
+      <div class="card-header"><h2 class="card-title">All Alerts</h2></div>
+      <div class="table-wrapper"><p style="padding:20px; color:var(--text-muted);">Fetching alerts data...</p></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-incidents" role="tabpanel" aria-labelledby="nav-incidents" style="display: none;">
+    <div class="card table-card">
+      <div class="card-header"><h2 class="card-title">Incident Management</h2></div>
+      <div class="table-wrapper"><p style="padding:20px; color:var(--text-muted);">Incident data pending...</p></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-events" role="tabpanel" aria-labelledby="nav-events" style="display: none;">
+    <div class="card table-card">
+      <div class="card-header"><h2 class="card-title">Raw Events Log</h2></div>
+      <div class="table-wrapper"><p style="padding:20px; color:var(--text-muted);">Event data pending...</p></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-intelligence" role="tabpanel" aria-labelledby="nav-intel" style="display: none;">
+    <div class="card table-card">
+      <div class="card-header"><h2 class="card-title">Threat Intelligence</h2></div>
+      <div class="table-wrapper"><p style="padding:20px; color:var(--text-muted);">No IOCs available.</p></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-assets" role="tabpanel" aria-labelledby="nav-assets" style="display: none;">
+    <div class="card table-card">
+      <div class="card-header"><h2 class="card-title">Monitored Assets</h2></div>
+      <div class="table-wrapper"><p style="padding:20px; color:var(--text-muted);">Asset discovery running...</p></div>
+    </div>
+  </section>
+
+</main><!-- /main-content -->
+
+<!-- ═══════════════════════════════════════════════ TOAST ═══════════════════════════════════════════════ -->
+<div class="toast-container" id="toast-container" role="region" aria-live="assertive" aria-label="Notifications"></div>
+
+<script src="/static/js/sentinel.js?v=2" defer></script>
+</body>
+</html>

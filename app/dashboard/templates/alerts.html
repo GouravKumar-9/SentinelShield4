@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block page_title %}Alerts Management{% endblock %}
+
+{% block content %}
+<section class="view active" id="view-alerts">
+  <section class="card table-card" aria-labelledby="alerts-table-title">
+    <div class="card-header">
+      <h2 class="card-title" id="alerts-table-title">Recent Alerts</h2>
+      <div class="card-actions">
+        <select class="filter-select" id="filter-severity" aria-label="Filter by severity">
+          <option value="">All Severities</option>
+          <option value="critical">Critical</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <button class="btn-primary btn-sm" id="refresh-alerts" aria-label="Refresh alerts">Refresh</button>
+      </div>
+    </div>
+    <div class="table-wrapper" role="region" aria-label="Alerts table" tabindex="0">
+      <table class="data-table" id="alerts-table">
+        <thead>
+          <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Rule</th>
+            <th scope="col">Severity</th>
+            <th scope="col">Source IP</th>
+            <th scope="col">Category</th>
+            <th scope="col">MITRE</th>
+            <th scope="col">Status</th>
+            <th scope="col">Time</th>
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="alerts-tbody">
+          <tr class="table-empty"><td colspan="9">Loading alerts...</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pagination" id="pagination" aria-label="Pagination">
+      <button class="btn-ghost btn-sm" id="prev-page" aria-label="Previous page" disabled>← Prev</button>
+      <span class="page-info" id="page-info" aria-live="polite">Page 1</span>
+      <button class="btn-ghost btn-sm" id="next-page" aria-label="Next page">Next →</button>
+    </div>
+  </section>
+</section>
+{% endblock %}
