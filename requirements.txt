@@ -14,7 +14,7 @@ alembic==1.16.5
 psycopg2-binary==2.9.9
 
 # Configuration
-pydantic==2.11.7
+pydantic[email]==2.11.7
 pydantic-settings==2.10.1
 python-dotenv==1.1.1
 PyYAML==6.0.2
